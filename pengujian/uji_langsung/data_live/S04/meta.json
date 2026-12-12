@@ -1,0 +1,10 @@
+{
+  "pid": "S04",
+  "varian": "motorik_akhir",
+  "start_host_t": 96549.1056391,
+  "with_ecg": false,
+  "with_serial": true,
+  "radar_distance_cm": 40.0,
+  "serial_port": "COM9",
+  "test_cepat": false
+}

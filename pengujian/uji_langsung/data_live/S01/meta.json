@@ -1,0 +1,10 @@
+{
+  "pid": "S01",
+  "varian": "motorik_awal",
+  "start_host_t": 88203.6827582,
+  "with_ecg": true,
+  "with_serial": true,
+  "radar_distance_cm": 40.0,
+  "serial_port": "COM9",
+  "test_cepat": false
+}

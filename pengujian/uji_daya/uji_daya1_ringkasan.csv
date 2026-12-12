@@ -1,0 +1,7 @@
+mode,kondisi,n,V_mean,V_sd,I_mA_mean,I_mA_sd,P_W_mean,P_W_sd,P_dari_energi_W,umur_jam_eta80,umur_jam_eta85
+M1,Menu awal; radar OFF; kecerahan 100%,30,5.073,0.008,170.8,44.1,0.866,0.224,0.807,17.1,18.2
+M2,Layar mati; radar OFF; backlight 0,30,5.077,0.005,64.6,39.3,0.328,0.199,0.410,45.2,48.0
+M3a,Membaca; kecerahan 10%,30,5.079,0.002,93.4,41.7,0.474,0.212,0.458,31.2,33.2
+M3b,Membaca; kecerahan 50%,30,5.076,0.002,120.3,42.6,0.610,0.216,0.608,24.3,25.8
+M3c,Membaca; kecerahan 100%,30,5.072,0.003,150.4,38.4,0.763,0.194,0.804,19.4,20.6
+M4,Membaca; buzzer OFF; kecerahan 50%,30,5.077,0.002,116.1,42.3,0.589,0.215,0.594,25.1,26.7
