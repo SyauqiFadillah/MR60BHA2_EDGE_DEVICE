@@ -1,4 +1,4 @@
-"""Gambar Bab 5: 5.1, 5.2, 5.3, 5.4, 5.6, 5.7 (penomoran sesuai file gabungan).
+"""Gambar Bab 5: 5.1, 5.2, 5.3, 5.4, 5.6 (penomoran sesuai file gabungan).
 Pemakaian: python3 bab5.py <folder_output> <folder data_live> <ringkasan uji daya csv> [5_1 5_2 ...]
 """
 import csv, json, os, sys, statistics as stt
@@ -273,52 +273,8 @@ def gambar_5_6(S):
     save(fig, OUT, "gambar_5_6_hr_dibi_per_peserta")
 
 
-# =============================================================== Gambar 5.7 SUS
-def gambar_5_7():
-    sus = {"S01": 90.0, "S02": 82.5, "S03": 92.5, "S04": 77.5, "S05": 90.0, "S06": 85.0, "S07": 97.5,
-           "S08": 80.0, "S09": 92.5, "S10": 85.0, "S11": 85.0, "S12": 92.5}
-    items = sorted(sus.items(), key=lambda kv: (-kv[1], kv[0]))
-    fig, (ax, ab) = plt.subplots(2, 1, figsize=(6.3, 4.1), sharex=True,
-                                 gridspec_kw=dict(height_ratios=[1, 0.13], hspace=0.08))
-    G_EX, G_GD = "#1E7B34", "#9ED3A6"
-    ys = list(range(len(items)))[::-1]
-    for y, (s, v) in zip(ys, items):
-        ex = v >= 85
-        ax.barh(y, v, height=0.62, color=G_EX if ex else G_GD, zorder=3)
-        ax.text(v - 1.0, y, koma(v), va="center", ha="right", fontsize=6.2, color="white" if ex else INK,
-                weight="bold", zorder=5)
-    ax.set_yticks(ys); ax.set_yticklabels([s for s, _ in items], fontsize=6.5)
-    ax.set_ylim(-0.6, len(items) - 0.4)
-    ax.tick_params(axis="y", length=0)
-    ax.set_xlim(0, 100)
-    ax.xaxis.grid(True, color="#E8E8E8", lw=0.5, zorder=0)
-    lines = [(68, "#8A8A8A", "rata-rata umum (68)"), (85.5, "#E67E22", "Excellent, Bangor dkk. (85,5)"),
-             (87.5, INK, "rata-rata perangkat (87,5)")]
-    hl = [Patch(fc=G_EX, label="Excellent (≥ 85)"), Patch(fc=G_GD, label="Good (73–< 85)")]
-    for x, c, lab in lines:
-        ax.axvline(x, color=c, lw=1.0, ls=(0, (4, 3)), zorder=4)
-        hl.append(Line2D([], [], color=c, lw=1.0, ls=(0, (4, 3)), label=lab))
-    ax.legend(handles=hl, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=6.2,
-              handlelength=1.8, columnspacing=1.4)
-    # pita skala adjektiva Bangor dkk. (2009); garis tegak = nilai rata-rata tiap adjektiva
-    adj = [("Awful", 20.3), ("Poor", 35.7), ("OK", 50.9), ("Good", 71.4), ("Excellent", 85.5),
-           ("Best\nImaginable", 90.9)]
-    edges = [0] + [(adj[i][1] + adj[i + 1][1]) / 2 for i in range(len(adj) - 1)] + [100]
-    shades = ["#EFD3CF", "#F3DDD9", "#F6E7C8", "#E6F0D2", "#C9E6CF", "#A9D8B1"]
-    for i, (name, m) in enumerate(adj):
-        ab.axvspan(edges[i], edges[i + 1], color=shades[i], lw=0)
-        ab.plot([m, m], [0.78, 1.0], color=INK, lw=1.0)
-        ab.text((edges[i] + edges[i + 1]) / 2, 0.40, name, ha="center", va="center", fontsize=5.5, linespacing=0.95)
-    ab.set_ylim(0, 1); ab.set_yticks([])
-    ab.spines["left"].set_visible(False)
-    ab.set_xlabel("Skor SUS")
-    ab.text(-1, 0.5, "Skala\nBangor", ha="right", va="center", fontsize=5.6, color="#555555", linespacing=1.0)
-    ab.set_xticks(range(0, 101, 10))
-    save(fig, OUT, "gambar_5_7_skor_sus")
-
-
 if __name__ == "__main__":
-    which = sys.argv[4:] or ["5_1", "5_2", "5_3", "5_4", "5_6", "5_7"]
+    which = sys.argv[4:] or ["5_1", "5_2", "5_3", "5_4", "5_6"]
     S = {s: load(s) for s in SES} if any(w in ("5_2", "5_3", "5_6") for w in which) else None
     for w in which:
         f = globals()[f"gambar_{w}"]
