@@ -8,7 +8,7 @@ Skrip Python (matplotlib) pembuat gambar skripsi beserta hasilnya (PNG 300 dpi +
 | `bab3/` | `bab3_1.py` | 3.1 diagram alur penelitian |
 | `bab4/` | `bab4.py` | 4.1 diagram blok, 4.2 skema pengkabelan, 4.4 task FreeRTOS dan alur data, 4.5 state fase sesi, 4.8 state menu |
 | `bab4/` | `bab4_layar.py` | 4.6 layar Monitor beranotasi, 4.7 layar Menu/Status/Hasil (dari `tangkapan_simulator/`, dibuat dengan `firmware/edge_dev_app1/host/shot.c`) |
-| `bab5/` | `bab5.py` | 5.1 CPU dan waktu update, 5.2 siklus CPU per tahap, 5.3 garis waktu label pertama, 5.4 daya vs kecerahan, 5.6 HR dan ΔIBI per peserta, 5.7 skor SUS |
+| `bab5/` | `bab5.py` | 5.1 CPU dan waktu update, 5.2 siklus CPU per tahap, 5.3 garis waktu label pertama, 5.4 daya vs kecerahan |
 | `bab5/` | `gambar_5_5.py` | 5.5 pengosongan parsial powerbank |
 
 Menjalankan (butuh `matplotlib`, `numpy`, `pillow`; jalankan dari folder skripnya karena memakai `common.py` di folder yang sama):

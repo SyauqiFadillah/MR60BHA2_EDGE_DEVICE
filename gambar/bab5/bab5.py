@@ -1,11 +1,9 @@
-"""Gambar Bab 5: 5.1, 5.2, 5.3, 5.4, 5.6, 5.7 (penomoran sesuai file gabungan).
+"""Gambar Bab 5: 5.1, 5.2, 5.3, 5.4 (penomoran sesuai file gabungan).
 Pemakaian: python3 bab5.py <folder_output> <folder data_live> <ringkasan uji daya csv> [5_1 5_2 ...]
 """
 import csv, json, os, sys, statistics as stt
 from common import *
 import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
-from matplotlib.patches import Patch
 
 OUT, DATA, DAYA = sys.argv[1], sys.argv[2], sys.argv[3]
 SES = ["S01", "S02", "S03", "S04", "S05", "S06"]
@@ -212,117 +210,12 @@ def gambar_5_4():
     save(fig, OUT, "gambar_5_4_daya_vs_kecerahan")
 
 
-# =============================================================== Gambar 5.6 HR & ΔIBI per peserta
-BLK_COL = {"motorik": "#FFF3C4", "chimp1": "#FADADD", "chimp2": "#FADADD", "jeda": "#F1F1F1",
-           "arahan_motorik": "#F1F1F1", "arahan_chimp1": "#F1F1F1", "arahan_chimp2": "#F1F1F1",
-           "pemulihan": "#DDF0DD"}
-BA = {"S01": 0.500, "S02": 0.229, "S03": 0.301, "S04": 0.750, "S05": 0.267, "S06": 0.557}
-
-
-def gambar_5_6(S):
-    import matplotlib.gridspec as gs
-    fig = plt.figure(figsize=(6.3, 8.4))
-    outer = gs.GridSpec(3, 2, figure=fig, hspace=0.24, wspace=0.16, left=0.085, right=0.99, top=0.975,
-                        bottom=0.115)
-    order = [["S01", "S04"], ["S02", "S05"], ["S03", "S06"]]
-    for r in range(3):
-        for c in range(2):
-            s = order[r][c]
-            D = S[s]
-            inner = gs.GridSpecFromSubplotSpec(2, 1, subplot_spec=outer[r, c], height_ratios=[1.35, 1], hspace=0.06)
-            ah = fig.add_subplot(inner[0]); ad = fig.add_subplot(inner[1], sharex=ah)
-            for ax in (ah, ad):
-                for name, a, b in D["blocks"]:
-                    if name in BLK_COL:
-                        ax.axvspan(a / 60, b / 60, color=BLK_COL[name], lw=0, zorder=0)
-                ax.set_xlim(0, 33)
-            t = [h[0] / 60 for h in D["hr"]]
-            ah.plot(t, [h[1] for h in D["hr"]], color=ACC, lw=0.45, zorder=3)
-            base = D["lbl"][0][3]
-            ah.axhline(60000 / base, color="#666666", lw=0.8, ls=(0, (4, 3)), zorder=2)
-            ah.set_ylim(55, 155); ah.set_yticks([60, 80, 100, 120, 140])
-            ah.tick_params(labelbottom=False)
-            lt = [l[0] / 60 for l in D["lbl"]]
-            cols = [ACC if l[1] == 1 else ("#555555" if l[1] == 0 else "white") for l in D["lbl"]]
-            ad.axhline(-11.909, color=INK, lw=0.7, ls=(0, (3, 2)), zorder=2)
-            ad.axhline(0, color="#BBBBBB", lw=0.5, zorder=1)
-            ad.scatter(lt, [l[2] for l in D["lbl"]], s=9, c=cols, edgecolors="white", linewidths=0.4, zorder=4)
-            ad.set_ylim(-250, 250); ad.set_yticks([-200, -100, 0, 100, 200])
-            ad.set_xticks(range(0, 34, 6))
-            if c == 0:
-                ah.set_ylabel("HR (bpm)", fontsize=6.5)
-                ad.set_ylabel("ΔIBI (ms)", fontsize=6.5)
-            if r == 2:
-                ad.set_xlabel("Waktu sesi (menit)", fontsize=6.5)
-            var = "motorik awal" if c == 0 else "motorik akhir"
-            ah.text(0.012, 0.95, f"{s} · {var} · BA {koma(BA[s], 3)}", transform=ah.transAxes, fontsize=6.3,
-                    weight="bold", va="top", ha="left", bbox=dict(fc="white", ec="none", pad=0.8, alpha=0.85),
-                    zorder=6)
-            for ax in (ah, ad):
-                ax.tick_params(labelsize=5.8)
-    handles = [Line2D([], [], color=ACC, lw=0.9, label="HR perangkat (tiap 0,5 s)"),
-               Line2D([], [], color="#666666", lw=0.9, ls=(0, (4, 3)), label="HR baseline (60.000 / IBI baseline)"),
-               Line2D([], [], color=INK, lw=0.8, ls=(0, (3, 2)), label="ambang ΔIBI −11,9 ms"),
-               Line2D([], [], marker="o", lw=0, color=ACC, ms=4, label="keputusan TUGAS"),
-               Line2D([], [], marker="o", lw=0, color="#555555", ms=4, label="keputusan PEMULIHAN"),
-               Patch(fc="#FFF3C4", label="motorik"), Patch(fc="#FADADD", label="CHIMP 1 / CHIMP 2"),
-               Patch(fc="#F1F1F1", label="jeda / arahan"), Patch(fc="#DDF0DD", label="pemulihan"),
-               Patch(fc="white", ec="#BBBBBB", lw=0.5, label="adaptasi / baseline")]
-    fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=5.9, bbox_to_anchor=(0.53, 0.0),
-               handlelength=1.6, columnspacing=1.2)
-    save(fig, OUT, "gambar_5_6_hr_dibi_per_peserta")
-
-
-# =============================================================== Gambar 5.7 SUS
-def gambar_5_7():
-    sus = {"S01": 90.0, "S02": 82.5, "S03": 92.5, "S04": 77.5, "S05": 90.0, "S06": 85.0, "S07": 97.5,
-           "S08": 80.0, "S09": 92.5, "S10": 85.0, "S11": 85.0, "S12": 92.5}
-    items = sorted(sus.items(), key=lambda kv: (-kv[1], kv[0]))
-    fig, (ax, ab) = plt.subplots(2, 1, figsize=(6.3, 4.1), sharex=True,
-                                 gridspec_kw=dict(height_ratios=[1, 0.13], hspace=0.08))
-    G_EX, G_GD = "#1E7B34", "#9ED3A6"
-    ys = list(range(len(items)))[::-1]
-    for y, (s, v) in zip(ys, items):
-        ex = v >= 85
-        ax.barh(y, v, height=0.62, color=G_EX if ex else G_GD, zorder=3)
-        ax.text(v - 1.0, y, koma(v), va="center", ha="right", fontsize=6.2, color="white" if ex else INK,
-                weight="bold", zorder=5)
-    ax.set_yticks(ys); ax.set_yticklabels([s for s, _ in items], fontsize=6.5)
-    ax.set_ylim(-0.6, len(items) - 0.4)
-    ax.tick_params(axis="y", length=0)
-    ax.set_xlim(0, 100)
-    ax.xaxis.grid(True, color="#E8E8E8", lw=0.5, zorder=0)
-    lines = [(68, "#8A8A8A", "rata-rata umum (68)"), (85.5, "#E67E22", "Excellent, Bangor dkk. (85,5)"),
-             (87.5, INK, "rata-rata perangkat (87,5)")]
-    hl = [Patch(fc=G_EX, label="Excellent (≥ 85)"), Patch(fc=G_GD, label="Good (73–< 85)")]
-    for x, c, lab in lines:
-        ax.axvline(x, color=c, lw=1.0, ls=(0, (4, 3)), zorder=4)
-        hl.append(Line2D([], [], color=c, lw=1.0, ls=(0, (4, 3)), label=lab))
-    ax.legend(handles=hl, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=6.2,
-              handlelength=1.8, columnspacing=1.4)
-    # pita skala adjektiva Bangor dkk. (2009); garis tegak = nilai rata-rata tiap adjektiva
-    adj = [("Awful", 20.3), ("Poor", 35.7), ("OK", 50.9), ("Good", 71.4), ("Excellent", 85.5),
-           ("Best\nImaginable", 90.9)]
-    edges = [0] + [(adj[i][1] + adj[i + 1][1]) / 2 for i in range(len(adj) - 1)] + [100]
-    shades = ["#EFD3CF", "#F3DDD9", "#F6E7C8", "#E6F0D2", "#C9E6CF", "#A9D8B1"]
-    for i, (name, m) in enumerate(adj):
-        ab.axvspan(edges[i], edges[i + 1], color=shades[i], lw=0)
-        ab.plot([m, m], [0.78, 1.0], color=INK, lw=1.0)
-        ab.text((edges[i] + edges[i + 1]) / 2, 0.40, name, ha="center", va="center", fontsize=5.5, linespacing=0.95)
-    ab.set_ylim(0, 1); ab.set_yticks([])
-    ab.spines["left"].set_visible(False)
-    ab.set_xlabel("Skor SUS")
-    ab.text(-1, 0.5, "Skala\nBangor", ha="right", va="center", fontsize=5.6, color="#555555", linespacing=1.0)
-    ab.set_xticks(range(0, 101, 10))
-    save(fig, OUT, "gambar_5_7_skor_sus")
-
-
 if __name__ == "__main__":
-    which = sys.argv[4:] or ["5_1", "5_2", "5_3", "5_4", "5_6", "5_7"]
-    S = {s: load(s) for s in SES} if any(w in ("5_2", "5_3", "5_6") for w in which) else None
+    which = sys.argv[4:] or ["5_1", "5_2", "5_3", "5_4"]
+    S = {s: load(s) for s in SES} if any(w in ("5_2", "5_3") for w in which) else None
     for w in which:
         f = globals()[f"gambar_{w}"]
-        r = f(S) if w in ("5_2", "5_3", "5_6") else f()
+        r = f(S) if w in ("5_2", "5_3") else f()
         if w == "5_3":
             print("HR pertama setelah radar ON (s):", [round(x, 2) for x in r])
     if S:
