@@ -1,11 +1,9 @@
-"""Gambar Bab 5: 5.1, 5.2, 5.3, 5.4, 5.6 (penomoran sesuai file gabungan).
+"""Gambar Bab 5: 5.1, 5.2, 5.3, 5.4 (penomoran sesuai file gabungan).
 Pemakaian: python3 bab5.py <folder_output> <folder data_live> <ringkasan uji daya csv> [5_1 5_2 ...]
 """
 import csv, json, os, sys, statistics as stt
 from common import *
 import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
-from matplotlib.patches import Patch
 
 OUT, DATA, DAYA = sys.argv[1], sys.argv[2], sys.argv[3]
 SES = ["S01", "S02", "S03", "S04", "S05", "S06"]
@@ -212,73 +210,12 @@ def gambar_5_4():
     save(fig, OUT, "gambar_5_4_daya_vs_kecerahan")
 
 
-# =============================================================== Gambar 5.6 HR & ΔIBI per peserta
-BLK_COL = {"motorik": "#FFF3C4", "chimp1": "#FADADD", "chimp2": "#FADADD", "jeda": "#F1F1F1",
-           "arahan_motorik": "#F1F1F1", "arahan_chimp1": "#F1F1F1", "arahan_chimp2": "#F1F1F1",
-           "pemulihan": "#DDF0DD"}
-BA = {"S01": 0.500, "S02": 0.229, "S03": 0.301, "S04": 0.750, "S05": 0.267, "S06": 0.557}
-
-
-def gambar_5_6(S):
-    import matplotlib.gridspec as gs
-    fig = plt.figure(figsize=(6.3, 8.4))
-    outer = gs.GridSpec(3, 2, figure=fig, hspace=0.24, wspace=0.16, left=0.085, right=0.99, top=0.975,
-                        bottom=0.115)
-    order = [["S01", "S04"], ["S02", "S05"], ["S03", "S06"]]
-    for r in range(3):
-        for c in range(2):
-            s = order[r][c]
-            D = S[s]
-            inner = gs.GridSpecFromSubplotSpec(2, 1, subplot_spec=outer[r, c], height_ratios=[1.35, 1], hspace=0.06)
-            ah = fig.add_subplot(inner[0]); ad = fig.add_subplot(inner[1], sharex=ah)
-            for ax in (ah, ad):
-                for name, a, b in D["blocks"]:
-                    if name in BLK_COL:
-                        ax.axvspan(a / 60, b / 60, color=BLK_COL[name], lw=0, zorder=0)
-                ax.set_xlim(0, 33)
-            t = [h[0] / 60 for h in D["hr"]]
-            ah.plot(t, [h[1] for h in D["hr"]], color=ACC, lw=0.45, zorder=3)
-            base = D["lbl"][0][3]
-            ah.axhline(60000 / base, color="#666666", lw=0.8, ls=(0, (4, 3)), zorder=2)
-            ah.set_ylim(55, 155); ah.set_yticks([60, 80, 100, 120, 140])
-            ah.tick_params(labelbottom=False)
-            lt = [l[0] / 60 for l in D["lbl"]]
-            cols = [ACC if l[1] == 1 else ("#555555" if l[1] == 0 else "white") for l in D["lbl"]]
-            ad.axhline(-11.909, color=INK, lw=0.7, ls=(0, (3, 2)), zorder=2)
-            ad.axhline(0, color="#BBBBBB", lw=0.5, zorder=1)
-            ad.scatter(lt, [l[2] for l in D["lbl"]], s=9, c=cols, edgecolors="white", linewidths=0.4, zorder=4)
-            ad.set_ylim(-250, 250); ad.set_yticks([-200, -100, 0, 100, 200])
-            ad.set_xticks(range(0, 34, 6))
-            if c == 0:
-                ah.set_ylabel("HR (bpm)", fontsize=6.5)
-                ad.set_ylabel("ΔIBI (ms)", fontsize=6.5)
-            if r == 2:
-                ad.set_xlabel("Waktu sesi (menit)", fontsize=6.5)
-            var = "motorik awal" if c == 0 else "motorik akhir"
-            ah.text(0.012, 0.95, f"{s} · {var} · BA {koma(BA[s], 3)}", transform=ah.transAxes, fontsize=6.3,
-                    weight="bold", va="top", ha="left", bbox=dict(fc="white", ec="none", pad=0.8, alpha=0.85),
-                    zorder=6)
-            for ax in (ah, ad):
-                ax.tick_params(labelsize=5.8)
-    handles = [Line2D([], [], color=ACC, lw=0.9, label="HR perangkat (tiap 0,5 s)"),
-               Line2D([], [], color="#666666", lw=0.9, ls=(0, (4, 3)), label="HR baseline (60.000 / IBI baseline)"),
-               Line2D([], [], color=INK, lw=0.8, ls=(0, (3, 2)), label="ambang ΔIBI −11,9 ms"),
-               Line2D([], [], marker="o", lw=0, color=ACC, ms=4, label="keputusan TUGAS"),
-               Line2D([], [], marker="o", lw=0, color="#555555", ms=4, label="keputusan PEMULIHAN"),
-               Patch(fc="#FFF3C4", label="motorik"), Patch(fc="#FADADD", label="CHIMP 1 / CHIMP 2"),
-               Patch(fc="#F1F1F1", label="jeda / arahan"), Patch(fc="#DDF0DD", label="pemulihan"),
-               Patch(fc="white", ec="#BBBBBB", lw=0.5, label="adaptasi / baseline")]
-    fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=5.9, bbox_to_anchor=(0.53, 0.0),
-               handlelength=1.6, columnspacing=1.2)
-    save(fig, OUT, "gambar_5_6_hr_dibi_per_peserta")
-
-
 if __name__ == "__main__":
-    which = sys.argv[4:] or ["5_1", "5_2", "5_3", "5_4", "5_6"]
-    S = {s: load(s) for s in SES} if any(w in ("5_2", "5_3", "5_6") for w in which) else None
+    which = sys.argv[4:] or ["5_1", "5_2", "5_3", "5_4"]
+    S = {s: load(s) for s in SES} if any(w in ("5_2", "5_3") for w in which) else None
     for w in which:
         f = globals()[f"gambar_{w}"]
-        r = f(S) if w in ("5_2", "5_3", "5_6") else f()
+        r = f(S) if w in ("5_2", "5_3") else f()
         if w == "5_3":
             print("HR pertama setelah radar ON (s):", [round(x, 2) for x in r])
     if S:
