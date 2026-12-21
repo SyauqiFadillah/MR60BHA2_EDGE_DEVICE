@@ -27,8 +27,8 @@ Isi repositori ini mendukung Bab III–V: kode firmware, alat bantu di laptop, p
 │   ├── uji_langsung/           # log serial sesi pengujian edge_dev_app2 di data_live/edge_dev_app2/ (Bab V); S01–S06 = data versi lama
 │   └── uji_daya/               # uji daya per mode dan uji pengosongan powerbank (Bab V)
 └── gambar/
-    ├── bab2/ … bab5/           # skrip Python pembuat gambar + hasil PNG/SVG
-    └── bab4/tangkapan_simulator/   # tangkapan layar simulator untuk Gambar 4.6 dan 4.7
+    ├── bab2/ … bab5/           # skrip Python pembuat gambar + hasil PNG/SVG (sama dengan naskah final)
+    └── bab4/foto_layar/        # foto layar asli edge_dev_app2 untuk Gambar 4.6 dan 4.7
 ```
 
 Penjelasan rinci ada di README tiap folder:

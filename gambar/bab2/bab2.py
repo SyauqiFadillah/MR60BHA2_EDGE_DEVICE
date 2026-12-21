@@ -73,7 +73,7 @@ def gambar_2_1():
     for i, t in enumerate(row2):
         box(ax, xs[i], y2, W, H, t, fs=6.8)
         ax.text(xs[i] + 0.06, y2 + H - 0.05, str(i + 5), fontsize=6, color=GREY, va="top")
-    box(ax, xs[3], y2, W, H, "HR → IBI\n→ ΔIBI → label", fc=ACC_L, ec=ACC, ls=(0, (3, 2)), fs=6.8)
+    box(ax, xs[3], y2, W, H, "HR → IBI → ΔIBI\n+ tren → status", fc=ACC_L, ec=ACC, ls=(0, (3, 2)), fs=6.8)
 
     ym1, ym2 = y1 + H / 2, y2 + H / 2
     for i in range(3):
@@ -87,13 +87,13 @@ def gambar_2_1():
     ax.plot([xr, xs[0] + W / 2], [yc, yc], color=INK, lw=1.0)
     arrow(ax, (xs[0] + W / 2, yc), (xs[0] + W / 2, y2 + H))
 
-    # label di bawah panah 2 -> 3: pipeline dijalankan tiap 0,5 s
+    # label di bawah panah 2 -> 3: alur HR dijalankan tiap 0,5 s
     xm = xs[1] + W + G / 2
     ax.plot([xm, xm], [ym1 - 0.03, y1 - 0.04], color=ACC, lw=0.6, ls=(0, (1.5, 1.5)))
     ax.text(xm, y1 - 0.05, "diperbarui tiap 0,5 s", ha="center", va="top", fontsize=6,
             color=ACC, style="italic",
             bbox=dict(fc="white", ec="none", pad=0.6))
-    ax.text(xs[3] + W / 2, y2 - 0.06, "ke Subbab 2.2.4", ha="center", va="top", fontsize=6,
+    ax.text(xs[3] + W / 2, y2 - 0.06, "ke Subbab 2.3", ha="center", va="top", fontsize=6,
             color=ACC, style="italic")
     save(fig, "gambar_2_1_alur_estimasi_hr")
 
@@ -176,7 +176,7 @@ def gambar_2_3():
     ax.text(0.15 + bx_w / 2, 0.15 + bx_h - 0.15, "XIAO ESP32-C6\n(master)", ha="center", va="top",
             fontsize=8.5, weight="bold", linespacing=1.3)
     box(ax, 6.3 - 0.15 - bx_w, 0.15, bx_w, bx_h, "", r=0.08)
-    ax.text(6.3 - 0.15 - bx_w / 2, 0.15 + bx_h - 0.15, "Modul TFT ST7796S\n(slave)", ha="center",
+    ax.text(6.3 - 0.15 - bx_w / 2, 0.15 + bx_h - 0.15, "Modul TFT ST7796\n(slave)", ha="center",
             va="top", fontsize=8.5, weight="bold", linespacing=1.3)
     sig = [("SCLK", "GPIO19 (D8)", "clock 13,33 MHz"),
            ("MOSI", "GPIO18 (D10)", "data master → layar"),
@@ -242,7 +242,7 @@ def gambar_2_3():
     ax.text(t1 + 0.35, lvl["CS"] + hgt / 2 - 0.05, "", fontsize=6)
     ax.text((t0 + t1) / 2, lvl["CS"] + hgt + 0.05, "CS rendah selama transfer", ha="center",
             va="bottom", fontsize=6.3)
-    save(fig, "gambar_2_3_spi_esp32c6_st7796s")
+    save(fig, "gambar_2_3_spi_esp32c6_st7796")
 
 
 # ---------------------------------------------------------------- Gambar 2.4
