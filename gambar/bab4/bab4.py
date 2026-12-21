@@ -10,15 +10,15 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
 def gambar_4_1():
     fig, ax = canvas(6.3, 3.98)
     # radar
-    box(ax, 0.525, 3.15, 0.95, 0.80, "Radar\nMR60BHA2\n(60 GHz,\ncollection mode)", fs=6.6)
+    box(ax, 0.525, 3.15, 0.95, 0.80, "Radar\nMR60BHA2\n(60 GHz,\nmode collection)", fs=6.6)
     # kotak besar XIAO
     box(ax, 3.225, 2.35, 2.95, 3.10, fc="white", r=0.08, lw=1.3)
     ax.text(3.225, 3.80, "XIAO ESP32-C6", ha="center", va="top", fontsize=8, weight="bold")
     ax.text(3.225, 3.62, "RISC-V 160 MHz, tanpa FPU", ha="center", va="top", fontsize=6.3, color=INK)
-    ax.text(4.64, 3.83, "tanpa WiFi/BLE", ha="right", va="top", fontsize=5.6, color=ACC, style="italic")
-    subs = ["Parser frame & pemasang tile",
-            "Pipeline HR fixed-point (tiap 0,5 s)",
-            "Klasifikasi ΔIBI\n(ambang −11,9 ms, tiap 30 s)",
+    ax.text(4.64, 3.83, "tanpa WiFi/Bluetooth", ha="right", va="top", fontsize=5.6, color=ACC, style="italic")
+    subs = ["Pengurai frame",
+            "Alur HR fixed-point (tiap 0,5 s)",
+            "Klasifikasi beban kognitif\n(regresi logistik ΔIBI + tren, tiap 30 s)",
             "Antarmuka (layar, menu, buzzer)"]
     ys = [3.15, 2.62, 2.09, 1.56]
     for t, y in zip(subs, ys):
@@ -30,19 +30,19 @@ def gambar_4_1():
     arrow(ax, (3.225, 1.13), (3.225, 1.38), style="<|-|>", ms=6, lw=0.8)
     # radar -> parser
     arrow(ax, (1.0, 3.15), (2.075, 3.15), lw=1.1)
-    ax.text(1.375, 3.20, "UART\n460.800 baud\ntile 0A32/0A34\n±14,1 pasang/s", ha="center", va="bottom",
+    ax.text(1.375, 3.20, "UART\n460.800 baud\npasangan frame\n0x0A32/0x0A34\n±14,1 pasang/s", ha="center", va="bottom",
             fontsize=5.4, linespacing=1.2)
     # keluaran
     outs = [(3.15, 0.55, "Laptop\nperekam log", "white", (0, (3, 2))),
             (2.30, 0.45, "Buzzer\npasif", FILL, "-"),
-            (1.35, 0.80, "Layar TFT\nST7796S 4\"\n320×480", FILL, "-")]
+            (1.35, 0.80, "Layar TFT\nST7796 4\"\n320×480", FILL, "-")]
     for y, h, t, fc, ls in outs:
         box(ax, 5.74, y, 1.08, h, t, fc=fc, ls=ls, fs=6.5)
-    # USB serial dari pipeline & klasifikasi
+    # USB serial dari alur HR & pembedaan kondisi
     wire(ax, [(4.375, 2.09), (4.48, 2.09), (4.48, 3.15), (5.20, 3.15)], ls=(0, (3, 2)), end_arrow=True)
     wire(ax, [(4.375, 2.62), (4.48, 2.62)], ls=(0, (3, 2)))
     ax.plot([4.48], [2.62], "o", ms=2.5, color=INK)
-    ax.text(4.95, 3.19, "USB serial\n(opsional)", ha="center", va="bottom", fontsize=5.4, linespacing=1.15)
+    ax.text(4.95, 3.19, "USB serial\n(hanya saat\npengujian)", ha="center", va="bottom", fontsize=5.4, linespacing=1.15)
     # PWM ke buzzer
     wire(ax, [(4.375, 1.64), (4.60, 1.64), (4.60, 2.30), (5.20, 2.30)], end_arrow=True)
     ax.text(4.95, 2.34, "PWM", ha="center", va="bottom", fontsize=5.4)
@@ -112,7 +112,7 @@ def gambar_4_2():
     for k, y in rows.items():
         ax.add_patch(Rectangle((LX0 - 0.035, y - 0.035), 0.07, 0.07, fc="#D4AF37", ec=INK, lw=0.6, zorder=5))
         ax.text(LX0 + 0.07, y, rlab[k], ha="left", va="center", fontsize=6)
-    ax.text(5.88, 1.69, "Layar TFT\nST7796S\n4\" 320×480\nSPI", ha="center", va="center", fontsize=6.4,
+    ax.text(5.88, 1.69, "Layar TFT\nST7796\n4\" 320×480\nSPI", ha="center", va="center", fontsize=6.4,
             weight="bold", linespacing=1.3)
     # ---- kabel layar dari sisi kanan XIAO
     wire(ax, [(xR, 3.08), (4.80, 3.08), (4.80, rows["VCC"]), (LX0, rows["VCC"])], color=C["VCC"], lw=W)
@@ -216,7 +216,7 @@ def gambar_4_4():
     ax.text(3.76, (SY - SH / 2 + r2 + TH / 2) / 2, "baca", fontsize=5.2, color=GREY, va="center")
     # keluaran
     io(cout, r1, "USB serial\n(HR, LBL, ST, PROF)", w=1.25, h=0.50)
-    io(cout, r2, "SPI DMA →\nLayar ST7796S", w=1.25, h=0.42)
+    io(cout, r2, "SPI DMA →\nLayar ST7796", w=1.25, h=0.42)
     io(cout, r3, "PWM LEDC →\nBuzzer", w=1.25, h=0.42)
     xo = cout - 0.625
     arrow(ax, (c2 + TW / 2, r1 + 0.10), (xo, r1 + 0.10))
@@ -237,7 +237,7 @@ def gambar_4_4():
     x0, x1 = 0.95, 6.15
     sc = (x1 - x0) / 500.0
     ys = {"radar": 0.86, "dsp": 0.64, "ui": 0.42}
-    ax.text(0.05, 1.12, "Satu periode update 0,5 s (rata-rata S01–S06)", fontsize=6.3, weight="bold",
+    ax.text(0.05, 1.12, "Satu periode pembaruan 0,5 s (rata-rata S01–S06)", fontsize=6.3, weight="bold",
             va="center")
     for k, y in ys.items():
         ax.text(x0 - 0.06, y, k, ha="right", va="center", fontsize=6, family="DejaVu Sans Mono")
@@ -256,7 +256,7 @@ def gambar_4_4():
     ax.text(x0 + 452 * sc, 0.98, "idle ±19%", ha="center", va="bottom", fontsize=5.4, color=GREY)
     ax.text(x0 + 176 * sc, ys["dsp"], "dsp ±353 ms (70,6%)", ha="center", va="center", fontsize=5.6,
             color="white", weight="bold", zorder=5)
-    ax.text(x0 + 300 * sc, ys["radar"] + 0.1, "radar: singkat, tiap pasangan tile (±71 ms), 0,8%",
+    ax.text(x0 + 300 * sc, ys["radar"] + 0.1, "radar: singkat, tiap pasangan frame (±71 ms), 0,8%",
             ha="center", va="bottom", fontsize=5.4)
     ax.text(x0 + 352 * sc, ys["ui"], "ui ±40 ms (8,1%)  ", ha="right", va="center", fontsize=5.4)
     ax.plot([x0, x1], [0.28, 0.28], color=INK, lw=0.7)
@@ -274,7 +274,7 @@ PH_COL = ["#E3E3E3", "#D6E9F8", "#FFF1C1", ACC_L]
 
 def gambar_4_5():
     fig, ax = canvas(6.3, 3.55)
-    names = ["Isi buffer", "Pemanasan", "Baseline", "Monitoring"]
+    names = ["Isi buffer", "Pemanasan", "Baseline", "Pemantauan"]
     times = ["0–60 s", "60–180 s", "180–480 s", "≥ 480 s"]
     cxs = [0.58, 2.18, 3.78, 5.52]
     ws = [1.05, 1.05, 1.05, 1.45]
@@ -283,14 +283,14 @@ def gambar_4_5():
         box(ax, cxs[i], cy, ws[i], h, names[i], fc=PH_COL[i], fs=7.5, weight="bold", r=0.12)
     # monitoring: lebih tinggi, ada kotak aturan
     box(ax, cxs[3], cy, ws[3], 0.95, "", fc=PH_COL[3], ec=ACC, r=0.12)
-    ax.text(cxs[3], cy + 0.32, "Monitoring", ha="center", va="center", fontsize=7.5, weight="bold")
+    ax.text(cxs[3], cy + 0.32, "Pemantauan", ha="center", va="center", fontsize=7.5, weight="bold")
     box(ax, cxs[3], cy - 0.10, 1.30, 0.50,
-        "tiap 30 s:\nΔIBI < −11,9 ms → TUGAS\nselain itu → PEMULIHAN", fc="white", ec=ACC, fs=5.8, r=0.04)
+        "tiap 30 s: ΔIBI + 0,0584 × tren\n< −15,35 ms → beban\nkognitif tinggi; selain itu\n→ beban kognitif rendah", fc="white", ec=ACC, fs=5.6, r=0.04)
     for i in range(4):
         yt = cy - (0.95 if i == 3 else h) / 2 - 0.05
         ax.text(cxs[i], yt, times[i], ha="center", va="top", fontsize=6.5)
     # transisi
-    lbls = ["buffer 60 s\npenuh\n(HR pertama)", "t = 180 s", "t = 480 s\ndan ≥ 4\nwindow valid"]
+    lbls = ["buffer 60 s\npenuh\n(HR pertama)", "t = 180 s", "t = 480 s\ndan ≥ 4\nwindow sah"]
     for i in range(3):
         xa = cxs[i] + ws[i] / 2
         xb = cxs[i + 1] - ws[i + 1] / 2
@@ -299,12 +299,12 @@ def gambar_4_5():
     # self-loop baseline
     bx = cxs[2]
     arrow(ax, (bx + 0.25, cy + h / 2), (bx - 0.25, cy + h / 2), cs="arc3,rad=1.25", lw=1.0, color=ACC)
-    ax.text(bx, cy + h / 2 + 0.36, "< 4 window valid → ulang baseline", ha="center", va="bottom",
+    ax.text(bx, cy + h / 2 + 0.36, "< 4 window sah → ulang baseline", ha="center", va="bottom",
             fontsize=5.6, color=ACC)
     # monitoring -> baseline (putus-putus)
     arrow(ax, (cxs[3] - 0.45, cy - 0.475), (bx + 0.30, cy - h / 2), cs="arc3,rad=-0.45", ls=(0, (3, 2)),
           lw=1.0)
-    ax.text((cxs[3] + bx) / 2 + 0.05, 1.97, "Ulangi baseline (menu / BOOT / serial b)", ha="center",
+    ax.text((cxs[3] + bx) / 2 + 0.05, 1.97, "Ulangi baseline (menu / BOOT / serial)", ha="center",
             va="top", fontsize=5.6)
     # ---- garis waktu 0-600 s
     x0, x1 = 0.55, 6.10
@@ -327,12 +327,12 @@ def gambar_4_5():
             va="center", fontsize=5.6, linespacing=1.15)
     # window ΔIBI pertama & keputusan
     ax.add_patch(Rectangle((X(480), 0.62), 60 * sc, 0.07, fc=ACC, ec="none"))
-    ax.text(X(510), 0.59, "window ΔIBI\npertama", ha="center", va="top", fontsize=5.4, color=ACC, linespacing=1.1)
+    ax.text(X(532), 0.59, "window ΔIBI\n+ tren pertama", ha="right", va="top", fontsize=5.4, color=ACC, linespacing=1.1)
     for t in (540, 570, 600):
         ax.plot([X(t)] * 2, [0.48, yb], color=ACC if t == 540 else GREY, lw=0.6, ls=(0, (2, 2)), zorder=1)
         ax.plot([X(t)], [0.48], marker="v", ms=4, color=ACC if t == 540 else GREY)
     ax.plot([X(540)], [0.30], marker="*", ms=8, color=ACC)
-    ax.text(X(540) - 0.08, 0.30, "label pertama, t = 540 s", ha="right", va="center", fontsize=6,
+    ax.text(X(540) - 0.08, 0.30, "keputusan pertama, t = 540 s", ha="right", va="center", fontsize=6,
             color=ACC, weight="bold")
     ax.text(X(600), 0.40, "keputusan\ntiap 30 s", ha="center", va="top", fontsize=5.4, color=GREY)
     save(fig, OUT, "gambar_4_5_diagram_state_fase_sesi")

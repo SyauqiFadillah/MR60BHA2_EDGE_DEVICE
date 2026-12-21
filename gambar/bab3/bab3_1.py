@@ -37,8 +37,8 @@ def line(ax, xs, ys, color=INK, lw=1.0):
     ax.plot(xs, ys, color=color, lw=lw, solid_capstyle="butt")
 
 
-fig, ax = plt.subplots(figsize=(5.8, 8.4))
-W_, H_ = 5.8, 8.4
+fig, ax = plt.subplots(figsize=(5.8, 9.6))
+W_, H_ = 5.8, 9.6
 ax.set_xlim(0, W_); ax.set_ylim(0, H_); ax.axis("off")
 
 cx = 2.9
@@ -64,40 +64,49 @@ def proc(key, text, h=BH, w=BW):
     return c
 
 
-proc(1, "(1) Studi literatur dan\npenelitian sebelumnya", h=0.58)
+def decision(text, back_key, back_label):
+    global y_prev_bottom
+    DW, DH = 2.5, 0.80
+    top = y_prev_bottom - GAP
+    arrow(ax, (cx, y_prev_bottom), (cx, top))
+    yd = top - DH / 2
+    diamond(ax, cx, yd, DW, DH, text)
+    y_prev_bottom = top - DH
+    cb, hb, wb = steps[back_key]
+    xl = cx - DW / 2
+    xloop = cx - BW / 2 - 0.45
+    line(ax, [xl, xloop], [yd, yd], color=ACC)
+    line(ax, [xloop, xloop], [yd, cb], color=ACC)
+    arrow(ax, (xloop, cb), (cx - BW / 2, cb), color=ACC)
+    ax.text(xl - 0.05, yd + 0.04, "Tidak", ha="right", va="bottom", fontsize=7.5, weight="bold", color=ACC)
+    ax.text(xloop - 0.06, (yd + cb) / 2, back_label, ha="right", va="center", fontsize=7,
+            style="italic", color=ACC)
+    ax.text(cx + 0.06, y_prev_bottom - 0.04, "Ya", ha="left", va="top", fontsize=7.5, weight="bold")
+
+
+def brace(y_top, y_bot, label, x=cx + BW / 2 + 0.25):
+    d = 0.10
+    ym = (y_top + y_bot) / 2
+    line(ax, [x, x + d, x + d, x + 2 * d, x + d, x + d, x], [y_top, y_top, ym + 0.05, ym, ym - 0.05, y_bot, y_bot],
+         color=GREY, lw=1.0)
+    ax.text(x + 2 * d + 0.06, ym, label, ha="left", va="center", fontsize=8.5, weight="bold", color=ACC)
+
+
+proc(1, "(1) Studi literatur dan\nkajian algoritma", h=0.58)
 proc(2, "(2) Perancangan perangkat keras")
 proc(3, "(3) Porting algoritma ke fixed-point")
+decision("Instruksi per\npembaruan\n< 80 juta?", 3, "sederhanakan\nalgoritma")
+proc(4, "(4) Pengembangan firmware\ndan antarmuka", h=0.58)
+proc(5, "(5) Integrasi sistem")
+decision("Semua fungsi\nberjalan?", 4, "perbaiki\nfirmware")
+proc(6, "(6) Pengujian kinerja")
 
-# keputusan
-DW, DH = 2.5, 0.80
-top = y_prev_bottom - GAP
-arrow(ax, (cx, y_prev_bottom), (cx, top))
-yd = top - DH / 2
-diamond(ax, cx, yd, DW, DH, "Waktu pembaruan\n< 0,5 s?")
-y_prev_bottom = top - DH
-# jalur Tidak -> kembali ke kotak 3
-c3, h3, w3 = steps[3]
-xl = cx - DW / 2
-xloop = cx - BW / 2 - 0.45
-line(ax, [xl, xloop], [yd, yd], color=ACC)
-line(ax, [xloop, xloop], [yd, c3], color=ACC)
-arrow(ax, (xloop, c3), (cx - BW / 2, c3), color=ACC)
-ax.text(xl - 0.05, yd + 0.04, "Tidak", ha="right", va="bottom", fontsize=7.5, weight="bold", color=ACC)
-ax.text(xloop - 0.06, (yd + c3) / 2, "sederhanakan\nalgoritma", ha="right", va="center", fontsize=7,
-        style="italic", color=ACC)
-# jalur Ya -> lanjut
-ax.text(cx + 0.06, y_prev_bottom - 0.04, "Ya", ha="left", va="top", fontsize=7.5, weight="bold")
-
-proc(4, "(4) Pengembangan firmware FreeRTOS\ndan antarmuka", h=0.58)
-proc(5, "(5) Integrasi perangkat mandiri")
-proc(6, "(6) Pengujian")
-
-# cabang 5 uji
+# cabang 3 uji
 c6, h6, _ = steps[6]
-uji = ["Uji beban\nkomputasi", "Uji\nlatensi", "Uji\ndaya", "Uji\nlangsung", "Uji\nkegunaan"]
-SW, SH = 0.98, 0.52
+uji = ["Beban komputasi\ndan memori", "Latensi", "Daya"]
+SW, SH = 1.30, 0.52
 n = len(uji)
-span = 5.5
+span = 4.3
 xs = [cx - span / 2 + SW / 2 + i * (span - SW) / (n - 1) for i in range(n)]
 yb1 = y_prev_bottom - 0.16           # garis cabang
 ys_top = yb1 - 0.22
@@ -113,7 +122,11 @@ for x in xs:
 line(ax, [xs[0], xs[-1]], [yb2, yb2])
 y_prev_bottom = yb2
 
-proc(7, "(7) Analisis data dan kesimpulan")
+proc(7, "(7) Analisis dan kesimpulan")
+
+c2, h2, _ = steps[2]; c5, h5, _ = steps[5]; c6, h6, _ = steps[6]; c7, h7, _ = steps[7]
+brace(c2 + h2 / 2, c5 - h5 / 2, "RM1", x=cx + 2.35)
+brace(c6 + h6 / 2, c7 - h7 / 2, "RM2", x=cx + 2.35)
 
 top = y_prev_bottom - GAP
 arrow(ax, (cx, y_prev_bottom), (cx, top))
@@ -121,7 +134,8 @@ terminal(ax, cx, top - TH / 2, 1.2, TH, "Selesai")
 ybottom = top - TH
 
 ax.set_ylim(ybottom - 0.08, H_)
-fig.set_size_inches(5.8, 5.8 * (H_ - ybottom + 0.08) / W_)
+ax.set_xlim(0, W_ + 0.6)
+fig.set_size_inches(6.4, 6.4 * (H_ - ybottom + 0.08) / (W_ + 0.6))
 
 for ext in ("png", "svg"):
     fig.savefig(os.path.join(OUT, f"gambar_3_1_diagram_alur_penelitian.{ext}"), dpi=300,

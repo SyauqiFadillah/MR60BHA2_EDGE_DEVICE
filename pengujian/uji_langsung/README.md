@@ -1,3 +1,5 @@
+> **Catatan:** data yang dipakai di skripsi sekarang hanya log `data_live/edge_dev_app2/serial_monitor.txt` (lihat README di folder itu). Folder S01–S06 dan skrip perekamannya berasal dari firmware versi lama (`edge_dev_app1`) dan tidak dipakai lagi.
+
 # Uji langsung (protokol C8M)
 
 Perangkat lunak perekaman, skrip pengolahan, dan data mentah uji langsung pada **6 peserta (S01–S06)**. Klasifikasi seluruhnya dijalankan perangkat; laptop hanya menjalankan aplikasi protokol dan merekam log serial. Jarak radar 40 cm, tanpa ECG pembanding.

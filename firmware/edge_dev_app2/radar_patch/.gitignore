@@ -1,0 +1,5 @@
+mr60bha2-internals/
+.venv/
+build/
+update-*/
+*.bin
