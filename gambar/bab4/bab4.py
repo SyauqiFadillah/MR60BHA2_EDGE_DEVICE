@@ -50,7 +50,7 @@ def gambar_4_1():
     wire(ax, [(4.375, 1.48), (4.52, 1.48), (4.52, 1.35), (5.20, 1.35)], end_arrow=True, lw=1.1)
     ax.text(4.95, 1.39, "SPI\n13,33 MHz", ha="center", va="bottom", fontsize=5.4, linespacing=1.15)
     # tombol
-    box(ax, 2.30, 0.44, 0.92, 0.30, "2 tombol +\ntombol BOOT", fs=6.0)
+    box(ax, 2.30, 0.44, 0.92, 0.30, "2 tombol", fs=6.0)
     arrow(ax, (2.30, 0.59), (2.30, 1.38))
     # powerbank & jalur catu
     box(ax, 4.05, 0.19, 1.0, 0.32, "Powerbank 5 V", fs=6.5, fc="white")
@@ -185,12 +185,10 @@ def gambar_4_4():
     # masukan
     io(c0, r1, "UART1 ←\nRadar")
     io(c0, r2, "Tombol kiri/\nkanan (GPIO0/1)")
-    io(c0, r3 + 0.24, "Tombol BOOT\n(GPIO9)", h=0.36)
-    io(c0, r3 - 0.22, "Perintah\nserial", h=0.36)
+    io(c0, r3, "Perintah\nserial", h=0.36)
     arrow(ax, (c0 + 0.475, r1), (c1 - TW / 2, r1))
     arrow(ax, (c0 + 0.475, r2), (c1 - TW / 2, r2))
-    arrow(ax, (c0 + 0.475, r3 + 0.24), (c1 - TW / 2, r3 + 0.10))
-    arrow(ax, (c0 + 0.475, r3 - 0.22), (c1 - TW / 2, r3 - 0.10))
+    arrow(ax, (c0 + 0.475, r3), (c1 - TW / 2, r3))
     # antrean horizontal
     for r, lab in ((r1, "q_pair (32)"), (r2, "q_btn (8)"), (r3, "q_snd (8)")):
         wire(ax, [(c1 + TW / 2, r), (cq - 0.23, r)])
@@ -304,7 +302,7 @@ def gambar_4_5():
     # monitoring -> baseline (putus-putus)
     arrow(ax, (cxs[3] - 0.45, cy - 0.475), (bx + 0.30, cy - h / 2), cs="arc3,rad=-0.45", ls=(0, (3, 2)),
           lw=1.0)
-    ax.text((cxs[3] + bx) / 2 + 0.05, 1.97, "Ulangi baseline (menu / BOOT / serial)", ha="center",
+    ax.text((cxs[3] + bx) / 2 + 0.05, 1.97, "Ulangi baseline (menu / serial)", ha="center",
             va="top", fontsize=5.6)
     # ---- garis waktu 0-600 s
     x0, x1 = 0.55, 6.10
