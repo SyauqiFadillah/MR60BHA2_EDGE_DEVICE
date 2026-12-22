@@ -129,7 +129,7 @@ def gambar_5_3():
             ax.text((a + b) / 120, 1.01, name, transform=ax.get_xaxis_transform(), ha="center", va="bottom",
                     fontsize=5.6, color="#666666")
     ax.axvspan(TUGAS[0] / 60, TUGAS[1] / 60, color=TUGAS_C, lw=0, zorder=0.2)
-    ax.text((TUGAS[0] + TUGAS[1]) / 120, 1.01, "mengerjakan tugas (detik 720–±1.020)", transform=ax.get_xaxis_transform(),
+    ax.text((TUGAS[0] + TUGAS[1]) / 120, 1.01, "mengerjakan tugas kognitif (detik 720–±1.020)", transform=ax.get_xaxis_transform(),
             ha="center", va="bottom", fontsize=5.8, color=ACC)
     ax.axhline(BATAS, color=INK, lw=0.9, ls=(0, (4, 3)), zorder=2)
     ax.text(0.3, BATAS - 8, "batas keputusan −15,35 ms", ha="left", va="top", fontsize=5.8, color=INK)
