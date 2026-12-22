@@ -1,5 +1,5 @@
 """Gambar Bab 5 (5.1-5.3) dari rekaman Sesi 3 (edge_dev_app4, 22 Des 2026, ±20 menit, tanpa Serial Monitor).
-Sesi 3: mode layar diam otomatis 720-1.020,7 s; tugas kognitif 720-960 s (jadwal firmware, ditandai buzzer).
+Sesi 3: mode layar diam otomatis 720-1.020,7 s; tugas kognitif 720-±1.020 s (mulai di buzzer 720 s; buzzer selesai 960 s, tugas baru berhenti menit 17).
 Pemakaian: python3 bab5_sesi3.py <folder_output> <serial_monitor.txt>
 """
 import sys, statistics as stt
@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 
 OUT, LOG = sys.argv[1], sys.argv[2]
 DIAM = (720.0, 1020.7)
-TUGAS = (720.0, 960.0)
+TUGAS = (720.0, 1020.0)  # buzzer selesai 960 s, tugas sebenarnya berhenti ±1.020 s (menit 17)
 BATAS = -15.35
 PH = [("buffer", 0, 60, "#E9E9E9"), ("pemanasan", 60, 180, "#E3EFFA"), ("baseline", 180, 480, "#FFF5D6"),
       ("pemantauan", 480, 1220, "#FFFFFF")]
@@ -129,7 +129,7 @@ def gambar_5_3():
             ax.text((a + b) / 120, 1.01, name, transform=ax.get_xaxis_transform(), ha="center", va="bottom",
                     fontsize=5.6, color="#666666")
     ax.axvspan(TUGAS[0] / 60, TUGAS[1] / 60, color=TUGAS_C, lw=0, zorder=0.2)
-    ax.text((TUGAS[0] + TUGAS[1]) / 120, 1.01, "mengerjakan tugas (detik 720–960)", transform=ax.get_xaxis_transform(),
+    ax.text((TUGAS[0] + TUGAS[1]) / 120, 1.01, "mengerjakan tugas (detik 720–±1.020)", transform=ax.get_xaxis_transform(),
             ha="center", va="bottom", fontsize=5.8, color=ACC)
     ax.axhline(BATAS, color=INK, lw=0.9, ls=(0, (4, 3)), zorder=2)
     ax.text(0.3, BATAS - 8, "batas keputusan −15,35 ms", ha="left", va="top", fontsize=5.8, color=INK)
