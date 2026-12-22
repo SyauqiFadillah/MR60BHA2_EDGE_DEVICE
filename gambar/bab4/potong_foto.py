@@ -4,10 +4,10 @@ import sys, os
 import numpy as np
 from PIL import Image
 D = sys.argv[1]
-# sudut layar (TL, TR, BR, BL) dalam piksel foto 720x1280, ditaksir manual
+# sudut layar (TL, TR, BR, BL) dalam piksel foto asli, ditaksir manual
 SUDUT = {
-    "monitor": [(132, 354), (515, 352), (509, 928), (138, 929)],
-    "status": [(90, 329), (505, 330), (497, 948), (97, 937)],
+    "monitor": [(240, 504), (565, 504), (562, 974), (246, 974)],   # foto 900x1600 (22 Des, tanpa Serial Monitor)
+    "status": [(225, 587), (552, 587), (547, 1050), (249, 1048)],   # foto 900x1600 (22 Des)
     "hasil": [(106, 349), (523, 351), (514, 975), (112, 962)],
     "menu": [(119, 303), (537, 304), (525, 922), (126, 911)],
 }
